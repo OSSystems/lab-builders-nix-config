@@ -22,7 +22,7 @@ in
     publicScheme = "http";
     virtualHost = { };
     extraPackages = [
-      inputs.claude-code-overlay.packages.${system}.default
+      inputs.llm-agents.packages.${system}.claude-code
       pkgs.direnv
     ];
     users.otavio.port = 40001;
