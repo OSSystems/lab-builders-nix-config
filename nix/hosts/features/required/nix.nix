@@ -16,6 +16,10 @@
         "https://numtide.cachix.org"
         "https://cache.numtide.com"
       ];
+      # Only this cache has the llm-agents.nix builds of the coding agents.
+      # A cache in trusted-substituters alone is not used by nixos-upgrade,
+      # so each host compiled them.
+      extra-substituters = [ "https://cache.numtide.com" ];
       trusted-public-keys = [
         "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
         "cache.garnix.io:CTFPyKSLcx5RMJKfLo5EEPUObbA78b0YQ2DTCJXqr9g="
