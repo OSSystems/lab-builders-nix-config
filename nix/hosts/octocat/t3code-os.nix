@@ -21,10 +21,11 @@ in
     inherit (config.networking) domain;
     publicScheme = "http";
     virtualHost = { };
-    extraPackages = [
-      inputs.llm-agents.packages.${system}.claude-code
-      pkgs.direnv
-    ];
-    users.otavio.port = 40001;
+    extraPackages = [ pkgs.direnv ];
+    users.otavio = {
+      port = 40001;
+      # The agents and tools of otavio's Home Manager profile.
+      extraPackages = [ config.home-manager.users.otavio.home.path ];
+    };
   };
 }
