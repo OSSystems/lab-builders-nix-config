@@ -23,10 +23,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    claude-code-overlay = {
-      url = "github:ryoppippi/claude-code-overlay";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # Not on our nixpkgs, so its agents come from cache.numtide.com.
+    llm-agents.url = "github:numtide/llm-agents.nix";
 
     vscode-server.url = "github:nix-community/nixos-vscode-server";
     nixos-hardware.url = "nixos-hardware";
