@@ -183,12 +183,31 @@ in
       settings.features.hooks = true;
     };
 
+    # Sessions on these hosts, such as T3 Code's, have no SSH agent, so git
+    # reaches GitHub over HTTPS with gh's login.
     gh = {
       enable = true;
-      settings.git_protocol = "ssh";
+      settings.git_protocol = "https";
       # Off because it writes gh's store path into the git config, which the
-      # `repo` tool caches and keeps after garbage collection removes it.
+      # `repo` tool caches and keeps after garbage collection removes it. The
+      # helper below runs gh by name instead.
       gitCredentialHelper.enable = false;
+    };
+
+    git = {
+      enable = true;
+      settings.credential =
+        lib.genAttrs
+          [
+            "https://github.com"
+            "https://gist.github.com"
+          ]
+          (_: {
+            helper = [
+              ""
+              "!gh auth git-credential"
+            ];
+          });
     };
   };
 }
