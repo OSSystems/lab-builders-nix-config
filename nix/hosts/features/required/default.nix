@@ -31,7 +31,6 @@
     ./vscode-server.nix
     ./watchdog.nix
 
-    ../../../users/aquino
     ../../../users/otavio
     ../../../users/rodrigo
     ../../../users/luciano
