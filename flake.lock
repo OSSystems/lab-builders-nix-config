@@ -580,11 +580,11 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1795694558,
-        "narHash": "sha256-nGHlIyJ/AAQKe542OJPck3RBkOQUdFJKrdmYgU738Ic=",
+        "lastModified": 1795912159,
+        "narHash": "sha256-FhMVgTCICVC0aU7ihN3NxZPRijh6B0AfLuhmRvpFwpM=",
         "owner": "OSSystems",
         "repo": "t3code-nix",
-        "rev": "a128b47f6c27feec42b13d776a39f819cfcce66d",
+        "rev": "08ba1364a6aec8ae3b553bbae6cd7be886f578b5",
         "type": "github"
       },
       "original": {
