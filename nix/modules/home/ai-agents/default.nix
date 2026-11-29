@@ -182,5 +182,13 @@ in
       package = agents.codex;
       settings.features.hooks = true;
     };
+
+    gh = {
+      enable = true;
+      settings.git_protocol = "ssh";
+      # Off because it writes gh's store path into the git config, which the
+      # `repo` tool caches and keeps after garbage collection removes it.
+      gitCredentialHelper.enable = false;
+    };
   };
 }
