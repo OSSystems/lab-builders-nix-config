@@ -1,3 +1,5 @@
+{ inputs, ... }:
+
 {
   users.users.otavio = {
     description = "Otavio Salvador";
@@ -14,5 +16,13 @@
 
     # Default - used for bootstrapping.
     password = "pw";
+  };
+
+  home-manager.users.otavio = {
+    imports = [ (import ../../modules/home/ai-agents { inherit inputs; }) ];
+
+    programs.claude-code.settings.enabledPlugins."ossystems-commit@ossystems-ai-plugins" = true;
+
+    home.stateVersion = "26.05";
   };
 }
