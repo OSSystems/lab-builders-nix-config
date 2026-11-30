@@ -28,4 +28,16 @@ in
       extraPackages = [ config.home-manager.users.otavio.home.path ];
     };
   };
+
+  # T3 Code's integrated browser draws text with the host's fonts. Without
+  # fontconfig, Chromium finds no font to fall back to, fails to load the
+  # pages' web fonts too, and shows no text at all.
+  fonts = {
+    fontconfig.enable = true;
+    packages = with pkgs; [
+      dejavu_fonts
+      liberation_ttf
+      noto-fonts
+    ];
+  };
 }
