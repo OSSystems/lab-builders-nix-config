@@ -12,6 +12,7 @@
       ../features/shared-state-yocto
       ../features/zram-swap.nix
       ./partitioning.nix
+      ./t3code.nix
     ];
 
   boot = {
