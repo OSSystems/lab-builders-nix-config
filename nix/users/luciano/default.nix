@@ -137,7 +137,29 @@ in
               sshCommand = "${pkgs.openssh}/bin/ssh -F ~/.ssh/config";
               editor = "emacs";
             };
+            # Run gh by name: a store path here would outlive garbage
+            # collection in the `repo` tool's cached git config.
+            credential =
+              let
+                gh = {
+                  helper = [
+                    ""
+                    "!gh auth git-credential"
+                  ];
+                };
+              in
+              {
+                "https://github.com" = gh;
+                "https://gist.github.com" = gh;
+              };
           };
+        };
+        # Sessions without an SSH agent, such as T3 Code's, reach GitHub over
+        # HTTPS with gh's login.
+        gh = {
+          enable = true;
+          settings.git_protocol = "https";
+          gitCredentialHelper.enable = false;
         };
         ssh = {
           enable = true;
