@@ -13,7 +13,8 @@
             type = "filesystem";
             format = "vfat";
             mountpoint = "/boot";
-
+            # Only root may read the random seed that systemd-boot keeps here.
+            mountOptions = [ "umask=0077" ];
           };
         };
         root = {
