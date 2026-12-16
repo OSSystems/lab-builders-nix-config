@@ -54,15 +54,9 @@
         xz
         zip
       ];
-      # hashFiles() always runs the runner's node20 external, so that slot is
-      # filled with node24 instead of the end-of-life Node 20.
-      runnerPackage = pkgs.github-runner.override {
-        nodejs_20 = pkgs.nodejs_24;
-        nodeRuntimes = [
-          "node20"
-          "node24"
-        ];
-      };
+      # Node 24 only: hashFiles() runs on node24, and the runners force
+      # node20 actions onto node24.
+      runnerPackage = pkgs.github-runner;
     };
 
     programs.nix-ld = {
