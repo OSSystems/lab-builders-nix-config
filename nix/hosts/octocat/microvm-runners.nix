@@ -49,7 +49,7 @@
             packages =
               config.octocat.jobPackages
               ++ (with pkgs; [
-                wineWowPackages.stable
+                wineWow64Packages.stable
                 yarn
               ]);
             environment.FORCE_JAVASCRIPT_ACTIONS_TO_NODE24 = "true";
