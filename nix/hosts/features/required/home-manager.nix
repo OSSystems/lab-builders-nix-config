@@ -5,7 +5,7 @@
   ];
 
   home-manager = {
-    # Homes use the system's nixpkgs, with its overlays and config.
+    # Homes use the system's nixpkgs and its config.
     useGlobalPkgs = true;
     useUserPackages = true;
   };
