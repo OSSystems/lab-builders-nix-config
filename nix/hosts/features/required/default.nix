@@ -39,7 +39,6 @@
 
   environment.systemPackages = [
     flake.packages.${pkgs.stdenv.hostPlatform.system}.host-scripts
-    flake.packages.${pkgs.stdenv.hostPlatform.system}.ossystems-tools
   ];
 
   networking.hostName = hostName;
