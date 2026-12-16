@@ -94,12 +94,5 @@
           ) (builtins.attrNames self.nixosConfigurations)
         );
       };
-
-      flake = {
-        overlays = import ./nix/overlays {
-          inherit inputs;
-          outputs = self;
-        };
-      };
     };
 }
