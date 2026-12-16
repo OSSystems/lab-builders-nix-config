@@ -1,17 +1,12 @@
-{ inputs, flake, ... }: {
+{ inputs, ... }:
+{
   imports = [
     inputs.home-manager.nixosModules.home-manager
   ];
 
-  nixpkgs = {
-    overlays = builtins.attrValues flake.overlays;
-    config = {
-      allowUnfree = true;
-      allowUnfreePredicate = _: true;
-    };
-  };
-
   home-manager = {
+    # Homes use the system's nixpkgs, with its overlays and config.
+    useGlobalPkgs = true;
     useUserPackages = true;
   };
 }
