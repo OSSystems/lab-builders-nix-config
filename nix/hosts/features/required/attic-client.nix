@@ -6,7 +6,7 @@
 }:
 
 let
-  atticClient = inputs.attic.packages.${pkgs.stdenv.hostPlatform.system}.attic-client;
+  atticClient = pkgs.attic-client;
 
   endpoint = "https://cache.freedom.ind.br";
   cache = "ossystems";
