@@ -13,7 +13,7 @@ let
   inherit (pkgs.stdenv.hostPlatform) system;
 in
 {
-  imports = [ inputs.t3code-nix.nixosModules.t3code-os ];
+  imports = [ ../../modules/nixos/t3code-os.nix ];
 
   services.t3code-os = {
     enable = true;
