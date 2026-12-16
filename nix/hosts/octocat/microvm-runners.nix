@@ -46,12 +46,7 @@
         {
           microvm-github-runner = {
             package = config.octocat.runnerPackage;
-            packages =
-              config.octocat.jobPackages
-              ++ (with pkgs; [
-                wineWowPackages.stable
-                yarn
-              ]);
+            packages = config.octocat.jobPackages ++ [ pkgs.yarn ];
             environment.FORCE_JAVASCRIPT_ACTIONS_TO_NODE24 = "true";
           };
           # Actions written for other runners use a #!/bin/bash shebang.
