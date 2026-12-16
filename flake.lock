@@ -450,7 +450,6 @@
         "pedantix": "pedantix",
         "red-tape": "red-tape",
         "sops-nix": "sops-nix",
-        "srvos": "srvos",
         "t3code-nix": "t3code-nix",
         "treefmt-nix": "treefmt-nix_2",
         "vscode-server": "vscode-server"
@@ -490,26 +489,6 @@
       "original": {
         "type": "git",
         "url": "https://spectrum-os.org/git/spectrum"
-      }
-    },
-    "srvos": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796869627,
-        "narHash": "sha256-x6+PQeQCvSdMKkxQk+F8Mgw56ZEl+lu7xIq7k09DANI=",
-        "owner": "nix-community",
-        "repo": "srvos",
-        "rev": "4fd981efb2b0030ebd00eeefd1d3ab3d49105f82",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-community",
-        "repo": "srvos",
-        "type": "github"
       }
     },
     "systems": {
