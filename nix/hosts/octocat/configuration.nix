@@ -13,7 +13,7 @@
       ../features/zram-swap.nix
       ./partitioning.nix
       ./microvm-runners.nix
-      ./t3code-os.nix
+      ./t3code.nix
     ];
   boot = {
     loader = {
