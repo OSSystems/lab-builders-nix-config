@@ -27,6 +27,7 @@
     ./no-mitigations.nix
     ./openssh.nix
     ./sudo.nix
+    ./undeclared-unit-overrides.nix
     ./upgrade-diff.nix
     ./vscode-server.nix
     ./watchdog.nix
