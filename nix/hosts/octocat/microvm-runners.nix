@@ -61,6 +61,32 @@
     ];
   };
 
+  # A deploy leaves microvm-scaleset running, because a restart kills the VMs
+  # and their jobs. Without this, the VMs keep the guest image and flags of
+  # the last restart, and the next reboot changes them with no deploy near
+  # it. Restart it when no VM runs.
+  systemd.services.microvm-scaleset-refresh = {
+    description = "Restart microvm-scaleset on its declared command line when no VM runs";
+    startAt = "*:0/5";
+    serviceConfig.Type = "oneshot";
+    script = ''
+      unit=microvm-scaleset.service
+      pid=$(systemctl show "$unit" -p MainPID --value)
+      [ "$pid" != 0 ] || exit 0
+      declared=$(systemctl show "$unit" -p ExecStart --value |
+        sed -E 's/.*argv\[\]=(.*) ; ignore_errors=.*/\1/')
+      running=$(tr '\0' ' ' < "/proc/$pid/cmdline" | sed 's/ $//')
+      [ "$declared" != "$running" ] || exit 0
+      vms=$(systemctl list-units --no-legend --plain 'ghr-*' | wc -l)
+      if [ "$vms" != 0 ]; then
+        echo "$unit does not run its declared command line; $vms VMs still run"
+        exit 0
+      fi
+      echo "restarting $unit on its declared command line"
+      systemctl restart "$unit"
+    '';
+  };
+
   # CI builds use the host daemon and must compete fairly with VM workloads.
   nix.daemonCPUSchedPolicy = lib.mkForce "other";
   virtualisation.docker.autoPrune.enable = true;
